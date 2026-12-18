@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## ML pipeline
+- Models are trained only by `python-project/` (scikit-learn); the web app never trains. After retraining, run `scripts/export_web_models.py` from a run folder to refresh `public/models.json`, `src/data/summary.json` and `src/test/fixtures/predictions.json`. Why: one source of truth for every number shown.
+- Run the Python project in a copy under `/tmp`, not in the repo. Why: keeps generated models, plots and cleaned data out of source control.
+- `src/lib/predict.ts` must match `python-project/prediction.py`; `src/test/predict.test.ts` checks it against Python's answers.

@@ -30,6 +30,15 @@
  */
 
 @theme inline {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-temp: var(--temp);
+  --color-rain: var(--rain);
+  --color-sun: var(--sun);
+  --color-wind: var(--wind);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,31 +82,31 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 0.5rem;
+  --background: oklch(0.972 0.012 85);
+  --foreground: oklch(0.22 0.035 255);
+  --card: oklch(0.993 0.006 85);
+  --card-foreground: oklch(0.22 0.035 255);
+  --popover: oklch(0.993 0.006 85);
+  --popover-foreground: oklch(0.22 0.035 255);
+  --primary: oklch(0.27 0.06 258);
+  --primary-foreground: oklch(0.975 0.012 85);
+  --secondary: oklch(0.935 0.018 85);
+  --secondary-foreground: oklch(0.27 0.06 258);
+  --muted: oklch(0.94 0.016 85);
+  --muted-foreground: oklch(0.45 0.03 255);
+  --accent: oklch(0.92 0.03 85);
+  --accent-foreground: oklch(0.27 0.06 258);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --border: oklch(0.87 0.022 85);
+  --input: oklch(0.84 0.025 85);
+  --ring: oklch(0.27 0.06 258);
+  --chart-1: oklch(0.62 0.19 38);
+  --chart-2: oklch(0.5 0.13 245);
+  --chart-3: oklch(0.76 0.15 78);
+  --chart-4: oklch(0.55 0.09 180);
+  --chart-5: oklch(0.5 0.03 255);
   --sidebar: oklch(0.984 0.003 247.858);
   --sidebar-foreground: oklch(0.129 0.042 264.695);
   --sidebar-primary: oklch(0.208 0.042 265.755);
@@ -106,6 +115,12 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --temp: oklch(0.62 0.19 38);
+  --rain: oklch(0.5 0.13 245);
+  --sun: oklch(0.76 0.15 78);
+  --wind: oklch(0.55 0.09 180);
+  --ink: oklch(0.2 0.055 258);
+  --ink-foreground: oklch(0.96 0.015 85);
 }
 
 .dark {
@@ -152,5 +167,16 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
+}
+
+/* Faint weather-map contour lines for dark panels. */
+@utility isobars {
+  background-image:
+    repeating-radial-gradient(
+      ellipse 120% 80% at 110% -10%,
+      transparent 0 38px,
+      color-mix(in oklab, var(--ink-foreground) 7%, transparent) 38px 39px
+    );
 }
